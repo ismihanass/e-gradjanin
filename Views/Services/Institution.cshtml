@@ -1,0 +1,6 @@
+@model List<eGradjaninFBiH.Models.AdministrativeService>
+@{ var institution = (eGradjaninFBiH.Services.InstitutionInfo)ViewBag.Institution; ViewData["Title"] = institution.Name; }
+<div class="page-heading"><div><div class="eyebrow">KATALOG JAVNIH USLUGA</div><h1>@institution.Name</h1><p>@institution.Description</p></div><a asp-controller="Services" asp-action="Index" class="btn btn-outline-secondary">← Sve institucije</a></div>
+@if (!Model.Any()) { <div class="panel empty-state"><h3>Nema trenutno dostupnih usluga</h3><p>Za ovu instituciju još nisu unesene aktivne usluge.</p></div> }
+else { <div class="row g-3">@foreach (var s in Model) { <div class="col-md-6 col-xl-4"><article class="service-card h-100"><div class="service-icon">▤</div><h3>@s.Name</h3><p>@s.Description</p><div class="service-meta"><span>@(s.Fee == 0 ? "Bez demo naknade" : $"{s.Fee:0.00} KM")</span><span>~ @s.EstimatedDays dana*</span></div><a asp-controller="Requests" asp-action="Create" asp-route-serviceId="@s.Id">Podnesi zahtjev →</a></article></div> }</div> }
+<p class="small text-secondary mt-4">* Rokovi i naknade su ilustrativni demo podaci. Ova aplikacija ne pokreće stvarni upravni postupak i ne izdaje službene dokumente.</p>

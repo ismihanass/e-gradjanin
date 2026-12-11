@@ -1,0 +1,7 @@
+@model IReadOnlyList<eGradjaninFBiH.Services.InstitutionInfo>
+@{ ViewData["Title"] = "Usluge"; var counts = ViewBag.Counts as Dictionary<string,int> ?? new(); }
+<div class="page-heading"><div><div class="eyebrow">KATALOG JAVNIH USLUGA</div><h1>Usluge prema instituciji</h1><p>Prvo odaberite instituciju. Na sljedećoj stranici prikazat će se usluge koje su s njom povezane.</p></div></div>
+<div class="row g-3 institution-grid">
+@foreach (var item in Model) { var count = counts.GetValueOrDefault(item.Slug); <div class="col-md-6 col-xl-4"><a class="institution-card" asp-controller="Services" asp-action="Institution" asp-route-id="@item.Slug"><div class="institution-icon">@item.Icon</div><div class="institution-count">@count @(count == 1 ? "usluga" : "usluga")</div><h2>@item.Name</h2><p>@item.Description</p><span class="institution-open">Pregledaj usluge <span aria-hidden="true">→</span></span></a></div> }
+</div>
+<p class="small text-secondary mt-4">Napomena: prikazana institucija predstavlja informativnu kategoriju. Stvarna nadležnost može zavisiti od prebivališta, vrste postupka i važećih propisa.</p>
